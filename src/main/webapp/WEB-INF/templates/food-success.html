@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn thành công</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; padding: 40px; color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 8px solid #28a745; }
+        .header { text-align: center; color: #28a745; margin-bottom: 25px; }
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+        .label { font-weight: bold; color: #555; }
+        .value { color: #000; }
+        .image-preview { text-align: center; margin-top: 25px; background: #fafafa; padding: 15px; border-radius: 8px; border: 1px dashed #ddd; }
+        .food-img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-back { display: block; text-align: center; margin-top: 30px; padding: 12px; background: #28a745; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
+        .btn-back:hover { background: #218838; }
+        .path-box { background: #f1f1f1; padding: 10px; font-size: 12px; font-family: 'Courier New', monospace; word-break: break-all; margin-top: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>✅ Thêm Món Thành Công!</h1>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Tên món ăn:</span>
+        <span class="value" th:text="${savedFood.name}">Tên món</span>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Giá tiền:</span>
+        <span class="value">
+            <span th:text="${#numbers.formatDecimal(savedFood.price, 0, 'COMMA', 0, 'POINT')}"></span> VNĐ
+        </span>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Danh mục:</span>
+        <span class="value" th:text="${savedFood.category}">Danh mục</span>
+    </div>
+</div>
+
+</body>
+</html>
